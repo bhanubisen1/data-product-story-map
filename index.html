@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Data product story map</title>
+<meta name="claude:search" content="A user story map for data products. Seven activities run left to right, with stories stacked into three releases. Readers move across with arrow buttons, filter by role, open a story for its acceptance criteria, and copy the backlog as CSV. Quiet, spacious design with white tiles on light grey and one blue accent. Also called a user story mapping board or product backlog map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--tile:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e3e3e8,#38383b);--fill:light-dark(#e8e8ed,#2c2c2e);--blue:light-dark(#0066cc,#2997ff);--g:max(22px,calc((100vw - 1240px)/2))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.035em;line-height:1.05}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.2}
+.soft{color:var(--soft)}
+header{padding:clamp(48px,8vw,96px) var(--g) clamp(28px,4vw,48px)}
+header p{font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--soft);max-width:34em;margin-top:18px;text-wrap:pretty}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#bar{position:sticky;top:0;z-index:5;padding:10px 0 14px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.row{display:flex;align-items:center;gap:12px;padding:0 var(--g)}#heads{overflow:hidden;position:relative;padding-top:20px}
+#roles{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--fill);border-radius:22px;padding:3px}
+#roles button{flex:none;font-size:15px;min-height:38px;padding:0 16px;border-radius:19px}
+#roles button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 1px 4px #0000001f;font-weight:500}
+#roles :focus-visible{outline-offset:-3px}
+.arrow{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill);transition:background .2s,opacity .2s}
+.arrow:hover:enabled{background:light-dark(#dcdce1,#3a3a3c)}.arrow:disabled{opacity:.4;cursor:default}
+.arrow svg,#close svg{display:block;margin:auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#left{margin-left:auto}
+#view{position:relative;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:var(--g)}
+.cols{display:grid;grid-template-columns:repeat(7,min(300px,78vw));gap:0 20px;width:max-content;padding:0 var(--g)}#map{padding-bottom:72px}
+.act h3{font-size:22px}.act p{font-size:15px;color:var(--soft);margin-top:4px}
+.rel{grid-column:1/-1;margin:40px 0 16px}.rel:first-child{margin-top:18px}
+.rel div{position:sticky;left:var(--g);width:max-content;max-width:calc(100vw - 2*var(--g))}
+.rel h2{font-size:28px;display:inline;margin-right:8px}.rel span{font-size:19px;color:var(--soft)}
+.tile{scroll-snap-align:start;background:var(--tile);border-radius:20px;padding:6px 20px}
+.card{display:block;width:100%;text-align:left;padding:15px 0;line-height:1.32;transition:opacity .25s,color .2s}
+.card+.card{border-top:1px solid var(--line)}
+.card span{display:block;font-weight:500}.card small{display:block;font-size:14px;color:var(--soft);margin-top:5px}
+.card:hover{color:var(--blue)}.card.off{opacity:.22}
+section{padding:clamp(48px,7vw,88px) var(--g)}section h2{margin-bottom:32px}
+.white{background:var(--tile)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.box{background:var(--tile);border-radius:24px;padding:28px}.box p{margin-top:12px}.box .soft{font-size:15px}
+.white .three{gap:36px 48px}.white p{margin-top:10px;color:var(--soft)}
+ol{list-style:none;margin:0;padding:0;max-width:46em}li.q{padding:18px 0;border-top:1px solid var(--line)}li.q:first-child{border:0;padding-top:0}
+#copy{color:var(--blue);min-height:44px;margin-top:20px}#copy:hover{text-decoration:underline}#said{font-size:15px;color:var(--soft);margin-left:12px}
+dialog{width:min(600px,calc(100vw - 32px));border:0;border-radius:28px;padding:clamp(24px,5vw,40px);background:var(--tile);color:var(--ink);box-shadow:0 24px 80px #00000040}
+dialog::backdrop{background:light-dark(#00000059,#000000a6);backdrop-filter:blur(8px)}
+dialog[open]{animation:in .3s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:scale(.96)}}
+#dm{font-size:15px;color:var(--soft);padding-right:52px}#dt{font-size:clamp(26px,4vw,32px);margin:10px 0 16px}#ds{font-size:19px;line-height:1.42;color:var(--soft)}
+#aw{margin-top:28px;font-size:17px}#da{list-style:none;padding:0;margin:12px 0 28px}#da li{padding:13px 0;border-top:1px solid var(--line)}
+#close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--fill)}
+.foot{display:flex;align-items:center;gap:10px}#pos{margin-right:auto;font-size:15px;color:var(--soft)}
+@media(max-width:600px){#bar{top:-54px}.act p{display:none}.row{flex-wrap:wrap}#roles{width:100%}#bar .hint{display:block}}
+@media(min-width:601px){.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Data product story map</h1><p>Seven activities, from the first request to the day you retire it. Three releases, starting with one thin but complete product.</p></header>
+<main style="display:contents"><div id="stage"><div id="bar"><div class="row"><div id="roles" role="group" aria-label="Filter by role"></div><span class="hint soft" style="font-size:15px">Swipe or use the arrows</span><button class="arrow" id="left" aria-label="Previous activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="arrow" id="right" aria-label="Next activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div><div id="heads"><div class="cols"></div></div></div>
+<div id="view" tabindex="0" role="region" aria-label="Story map, scrolls sideways"><div id="map" class="cols"></div></div></div>
+<section class="white"><h2>What sets the order</h2><div class="three">
+<div><h3>Contract before pipeline</h3><p>Schema, meaning and grain are agreed before transformation work begins. Otherwise tests have nothing to check against.</p></div>
+<div><h3>Classification before access</h3><p>Fields are tagged before anyone is granted access. Masking rules in release 2 depend on those tags.</p></div>
+<div><h3>Usage logs before retirement</h3><p>Owners can only retire a version safely if they know who still queries it. Start logging in release 1, even without a dashboard.</p></div>
+</div></section>
+<section><h2>What each release has to prove</h2><div class="three" id="rels"></div></section>
+<section class="white"><h2>Questions for the workshop</h2><ol>
+<li class="q">Which single product and consuming team go first? Choose a team with a decision waiting on the data.</li>
+<li class="q">Who is the accountable owner, and do they have time set aside for it?</li>
+<li class="q">Which catalog, access control and orchestration tools already exist? Stories they already cover can leave the map.</li>
+<li class="q">What freshness and quality do consumers really need? The targets here are starting suggestions to replace with yours.</li>
+<li class="q">Who approves access to sensitive fields, and how quickly must they answer?</li>
+</ol><button id="copy">Copy all stories as CSV</button><span id="said" role="status"></span></section></main>
+<dialog id="dlg" aria-labelledby="dt"><button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><p id="dm"></p><h2 id="dt"></h2><p id="ds"></p><h3 id="aw">Done when</h3><ul id="da" aria-labelledby="aw"></ul><div class="foot"><span id="pos"></span><button class="arrow" id="prev" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="arrow" id="next" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div></dialog>
+<script>
+{
+const R={C:'Consumer',O:'Product owner',E:'Data engineer',S:'Data steward'};
+const rels=[['Release 1','One trusted product, used by one team','The first team makes a real decision using the product, without a side spreadsheet.'],
+['Release 2','Consumers can serve themselves','A new consumer goes from search to first query without a meeting.'],
+['Release 3','Products run as a portfolio','Owners fund, improve or retire products using evidence of cost and use.']];
+// step: [name, [release 1], [release 2], [release 3]]; story: [role, I want to..., so that..., ...criteria]
+const acts=[
+['Discover the need',[
+['Capture demand',[['C','describe the decision I need data for','the team solves my problem, not just my table request','Request records the decision, its frequency and current workaround','A named owner replies to every request']],[['O','group similar requests','one product can serve several teams','Requests can be linked to one candidate product','Each requester sees the linked candidate']],[['O','rank demand across domains','we build what matters most next','Every candidate is scored on the same criteria','Ranking and reasons are visible to requesters']]],
+['Frame the value',[['O','write a one-page product brief','everyone agrees who it serves and why','Brief names consumers, use case, owner and success measure','First consuming team has agreed to it']],[['O','check whether an existing product already fits','we avoid building duplicates','Catalog search result is recorded in the brief','Reuse, extend or build is stated with a reason']],[['O','compare expected value with actual value','funding follows results','Success measure is reviewed each quarter','Result feeds the next funding decision']]]]],
+['Design the contract',[
+['Define the data',[['O','agree the schema, grain and key terms','everyone reads the numbers the same way','Each field has a type and plain-language definition','Grain and primary key are stated','First consumer has reviewed it'],['E','keep the contract in version control','changes are reviewed and traceable','Contract is a machine-readable file','Changes need owner approval']],[['S','link fields to shared business terms','the same term means the same thing across products','Key fields link to a glossary term','Conflicting definitions are flagged']],[['E','reuse contract templates by product type','new products start consistent','Templates cover source-aligned, aggregate and consumer-aligned products','A new contract passes validation from the template']]],
+['Set service levels',[['C','know how fresh and complete the data will be','I can judge whether to rely on it','Freshness and completeness targets are in the contract','Support contact and hours are listed']],[['O','offer targets by tier','critical products get more care than experimental ones','Each tier has defined freshness, availability and response times','Every product shows its tier']],[['O','negotiate targets using past performance','promises are realistic','Last 90 days of performance is visible','Target changes notify consumers']]]]],
+['Build the product',[
+['Connect sources',[['E','ingest the minimum source data on a schedule','the product refreshes without manual work','Scheduled load runs unattended','Failed loads can be rerun without duplicates']],[['E','detect source schema changes','upstream changes do not break consumers silently','Unexpected changes stop publication','Source owner and engineer are alerted']],[['E','add sources with reusable connectors','a new source is routine work','Connector setup is configuration only','Credentials stay in the secrets store']]],
+['Transform and test',[['E','turn source data into the agreed model','consumers get usable data, not raw tables','Output matches the contract schema','Logic is in version control and peer reviewed'],['E','block publication when critical tests fail','bad data never reaches consumers','Key, null, range and freshness checks run each load','Last good version stays available']],[['E','test changes in an isolated environment','I can release without risk to live data','Pull requests run tests on safe sample data','Results show differences from production']],[['E','scaffold a product from a standard template','teams spend time on logic, not setup','Template creates pipeline, tests, contract and monitoring','A sample product deploys unchanged']]]]],
+['Protect the data',[
+['Classify and mask',[['S','tag personal and sensitive fields','the right protection is applied','Every field has a classification before release','Untagged fields block publication']],[['S','mask fields and filter rows by policy','more people can use the product safely','Policy follows classification tags','Tests prove each role sees only permitted data']],[['S','detect sensitive data automatically','nothing slips through manual tagging','Scans suggest tags with a confidence level','A steward confirms or rejects each suggestion']]],
+['Control access',[['S','approve access by role and purpose','only people with a valid need get in','Request, approver, purpose and expiry are recorded','Default access is none'],['S','keep a log of who queried what','we can investigate and audit','Allowed and denied queries are logged','Consumers cannot alter the log']],[['S','approve low-risk requests by rule','people are not left waiting','Rules cover non-sensitive data only','Automatic approvals appear in the same log']],[['S','recertify access regularly','old permissions do not pile up','Owners review access each quarter','Unconfirmed access is removed after notice']]]]],
+['Publish the product',[
+['Document and list',[['O','publish a catalog page with owner and sample queries','people can understand it without asking me','Page shows purpose, owner, fields, limits and targets','At least three working sample queries']],[['C','see lineage and current quality','I can decide whether to trust it','Lineage runs from source to product','Latest test results and refresh time are shown']],[['O','generate documentation from the contract','the page never drifts from reality','Page updates on each contract release','Missing descriptions fail the check']]],
+['Release versions',[['E','deploy through an automated pipeline','releases are repeatable','Contract and data tests run before deployment','A failed release can be rolled back']],[['C','get notice before a breaking change','my work does not suddenly fail','Breaking changes create a new major version','Old and new versions overlap for an agreed period']],[['E','see which consumers a change will affect','I can plan changes with them','Impact list uses lineage and query logs','Affected owners are notified automatically']]]]],
+['Use the product',[
+['Find and evaluate',[['C','find the product by name or business term','I do not have to know who to ask','Search covers names, descriptions and terms','Results show owner and refresh time']],[['C','preview safe sample data','I can check the fit before requesting access','Sample contains no sensitive values','Preview shows distributions and null rates']],[['C','see ratings and recommended products','I pick the best option quickly','Certified products are marked','Recommendations show why they appear']]],
+['Access and query',[['C','request access from the catalog page','I know where to go and what happens next','Request shows approver and status','Decision is sent with a reason'],['C','query it with the tool I already use','I can start work straight away','SQL access works from the agreed BI tool','First query guide is linked']],[['C','use the product through SQL, files or an API','it fits analysis, models and applications','Each interface returns consistent results','Interface limits are documented']],[['C','ask questions in plain language','I can get answers without SQL','Answers show the query and source fields','My access rules still apply']]]]],
+['Run and evolve',[
+['Monitor and respond',[['E','get alerted when a target is missed','I fix problems before consumers find them','Alert names the product, check and last good load','An on-call contact is assigned'],['C','report a data problem','it reaches someone who can fix it','Report link is on the catalog page','Reporter gets status updates']],[['C','see incidents and status','I know when not to use the data','Affected products show a warning','Consumers are told when it is resolved']],[['E','spot unusual patterns automatically','we catch issues fixed rules miss','Volume and distribution changes are flagged','False alarms can be marked and reduced']]],
+['Improve or retire',[['O','review use with the first team','the next release solves real gaps','Feedback session held within 30 days of launch','Changes are added to this map']],[['O','see active users, queries and cost','I know whether the product earns its keep','Usage and cost update at least monthly','Figures split by consuming team']],[['O','retire a product safely','we stop paying for what nobody uses','Remaining consumers get notice and an alternative','Access ends, then data follows retention rules']]]]]
+];
+const $=i=>document.getElementById(i),cap=s=>s[0].toUpperCase()+s.slice(1),all=[];
+const says=s=>`As a ${R[s.role].toLowerCase()}, I want to ${s.w}, so that ${s.so}.`;
+$('heads').firstChild.innerHTML=acts.map(a=>`<div class="act"><h3>${a[0]}</h3><p>${a[1].map((s,i)=>i?s[0].toLowerCase():s[0]).join(', ')}</p></div>`).join('');
+let h='';
+rels.forEach((r,i)=>{h+=`<div class="rel"><div><h2>${r[0]}</h2><span>${r[1]}</span></div></div>`+acts.map(a=>'<div class="tile">'+a[1].map(st=>st[i+1].map(t=>{const n=all.push({id:'DP-'+(all.length+1),a:a[0],step:st[0],r:r[0],role:t[0],w:t[1],so:t[2],ac:t.slice(3)})-1;return `<button class="card" data-n="${n}"><span>${cap(t[1])}</span><small>${R[t[0]]}</small></button>`}).join('')).join('')+'</div>').join('')});
+$('map').innerHTML=h;
+$('rels').innerHTML=rels.map(r=>`<div class="box"><h3>${r[0]}</h3><p>${r[2]}</p><p class="soft">${all.filter(s=>s.r===r[0]).length} stories</p></div>`).join('');
+$('roles').innerHTML=[['','All'],...Object.entries(R)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${!k}">${v}</button>`).join('');
+let role='',at=0,goal=null;
+const view=$('view'),heads=[...document.querySelectorAll('.act')],cards=[...document.querySelectorAll('.card')],still=matchMedia('(prefers-reduced-motion:reduce)');
+const go=i=>{const x=heads[i].offsetLeft-heads[0].offsetLeft;goal=i;view.scrollTo({left:x,behavior:still.matches?'auto':'smooth'})};
+for(const t of['scrollend','wheel','pointerdown','touchstart'])view.addEventListener(t,()=>{goal=null},{passive:true});
+const col=()=>heads[1].offsetLeft-heads[0].offsetLeft,last=()=>Math.ceil((view.scrollWidth-view.clientWidth)/col());
+// Move by however many whole activities fit on screen
+const shift=d=>{const by=Math.max(1,Math.floor((view.clientWidth-heads[0].offsetLeft)/col())),now=goal??(d>0?Math.floor(view.scrollLeft/col()+.1):Math.ceil(view.scrollLeft/col()-.1));go(Math.max(0,Math.min(last(),6,now+d*by)))};
+$('left').onclick=()=>shift(-1);$('right').onclick=()=>shift(1);
+const actOf=n=>acts.findIndex(a=>a[0]===all[n].a);
+const pick=k=>{role=k;for(const x of $('roles').children)x.setAttribute('aria-pressed',x.dataset.k===k);cards.forEach((c,i)=>c.classList.toggle('off',!!k&&all[i].role!==k))};
+$('roles').onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.k);go(role?Math.min(...list().map(actOf)):0)}};
+const list=()=>all.map((_,i)=>i).filter(i=>!role||all[i].role===role);
+const show=n=>{at=n;const s=all[n],l=list(),i=l.indexOf(n);$('dm').textContent=[s.r,s.a,s.step].join(' / ');$('dt').textContent=cap(s.w);$('ds').textContent=says(s);$('da').innerHTML=s.ac.map(x=>`<li>${x}</li>`).join('');$('pos').textContent=`${i+1} of ${l.length}`;$('prev').disabled=i<1;$('next').disabled=i>=l.length-1};
+const turn=d=>{const l=list(),n=l[l.indexOf(at)+d];if(n===undefined)return;show(n);go(actOf(n))};
+$('map').onclick=e=>{const b=e.target.closest('.card');if(!b)return;if(b.classList.contains('off'))pick('');show(+b.dataset.n);$('dlg').showModal()};
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);$('close').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target!==$('dlg'))return;const b=$('dlg').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('dlg').close()};
+$('dlg').onclose=()=>cards[at].focus({preventScroll:true});
+addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||e.altKey||e.ctrlKey||e.metaKey)return;e.preventDefault();$('dlg').open?turn(d):shift(d)});
+const sync=()=>{$('heads').scrollLeft=view.scrollLeft;$('left').disabled=view.scrollLeft<2;$('right').disabled=view.scrollLeft>view.scrollWidth-view.clientWidth-2};
+view.addEventListener('scroll',sync,{passive:true});const ro=new ResizeObserver(sync);ro.observe(view);
+$('copy').onclick=async()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[['ID','Release','Activity','Step','Role','Summary','Story','Acceptance criteria'],...all.map(s=>[s.id,s.r,s.a,s.step,R[s.role],cap(s.w),says(s),s.ac.join('\n')])];try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(',')).join('\n'));$('said').textContent=all.length+' stories copied'}catch{$('said').textContent='Copy was blocked by the browser'}};
+}
+</script></body></html>
