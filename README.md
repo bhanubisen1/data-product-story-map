@@ -2,7 +2,9 @@
 
 A user story map for data products: 7 activities, 14 steps and 47 stories across 3 releases. Each story has a role, a reason and acceptance criteria.
 
-Open `index.html` in a browser. There is nothing to install or build.
+**[Open the live map](https://bhanubisen1.github.io/data-product-story-map/)**
+
+To run it yourself, open `index.html` in a browser. There is nothing to install or build.
 
 - Move across the map with the arrow buttons, the arrow keys or by swiping.
 - Filter by role: consumer, product owner, data engineer or data steward.
